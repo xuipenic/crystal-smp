@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Игроки — CRYSTAL SMP</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #eaf5ff;
+    background:
+        radial-gradient(ellipse at 50% 0%, #123d70 0%, transparent 55%),
+        linear-gradient(180deg, #071426, #030914);
+}
+
+header {
+    width: 100%;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffffff15;
+    background: #071426cc;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #83caff;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #a9c5df;
+    text-decoration: none;
+    transition: .2s;
+}
+
+nav a:hover {
+    color: white;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 75px 25px;
+}
+
+.tag {
+    color: #62baff;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    margin-bottom: 15px;
+}
+
+.description {
+    color: #91a9c3;
+    line-height: 1.7;
+    margin-bottom: 40px;
+}
+
+.search {
+    width: 100%;
+    padding: 17px 20px;
+    border: 1px solid #315579;
+    border-radius: 12px;
+    background: #0b1c31;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 30px;
+}
+
+.search:focus {
+    border-color: #58baff;
+    box-shadow: 0 0 20px #168bff25;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 45px;
+}
+
+.stat {
+    padding: 23px;
+    background: #0b1c31;
+    border: 1px solid #ffffff12;
+    border-radius: 14px;
+}
+
+.stat span {
+    display: block;
+    color: #819bb7;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.stat strong {
+    font-size: 28px;
+    color: #8bcfff;
+}
+
+.section-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.players {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.player {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px;
+    background: linear-gradient(135deg, #102945, #09182a);
+    border: 1px solid #ffffff12;
+    border-radius: 15px;
+    transition: .25s;
+}
+
+.player:hover {
+    transform: translateY(-4px);
+    border-color: #429fe9;
+    box-shadow: 0 10px 35px #0877c522;
+}
+
+.avatar {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #1766a5, #123050);
+    font-size: 27px;
+}
+
+.player-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.player-name {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.player-level {
+    color: #91a9c3;
+    font-size: 13px;
+}
+
+.player-coins {
+    color: #83caff;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.demo {
+    margin-top: 35px;
+    padding: 16px;
+    color: #8da8c4;
+    background: #0b1c31;
+    border: 1px solid #ffffff12;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.empty {
+    display: none;
+    color: #91a9c3;
+    padding: 25px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #607d9c;
+    border-top: 1px solid #ffffff10;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .players {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">◆ CRYSTAL SMP</div>
+
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="info.html">О сервере</a>
+        <a href="players.html">Игроки</a>
+    </nav>
+</header>
+
+<main>
+
+    <div class="tag">СООБЩЕСТВО CRYSTAL SMP</div>
+
+    <h1>ИГРОКИ</h1>
+
+    <p class="description">
+        Здесь будут профили участников CRYSTAL SMP.
+        Ищи игроков и следи за их достижениями.
+    </p>
+
+    <div class="stats">
+        <div class="stat">
+            <span>Всего игроков</span>
+            <strong>—</strong>
+        </div>
+
+        <div class="stat">
+            <span>Сейчас онлайн</span>
+            <strong>—</strong>
+        </div>
+
+        <div class="stat">
+            <span>Топ игроков</span>
+            <strong>—</strong>
+        </div>
+    </div>
+
+    <h2 class="section-title">Поиск игрока</h2>
+
+    <input
+        class="search"
+        id="search"
+        type="text"
+        placeholder="Введи никнейм игрока..."
+    >
+
+    <h2 class="section-title">Список игроков</h2>
+
+    <div class="players" id="players">
+
+        <div class="player" data-name="игрок_1">
+            <div class="avatar">💎</div>
+            <div class="player-info">
+                <div class="player-name">Игрок_1</div>
+                <div class="player-level">Уровень: —</div>
+                <div class="player-coins">Монеты: —</div>
+            </div>
+        </div>
+
+        <div class="player" data-name="игрок_2">
+            <div class="avatar">💎</div>
+            <div class="player-info">
+                <div class="player-name">Игрок_2</div>
+                <div class="player-level">Уровень: —</div>
+                <div class="player-coins">Монеты: —</div>
+            </div>
+        </div>
+
+        <div class="player" data-name="игрок_3">
+            <div class="avatar">💎</div>
+            <div class="player-info">
+                <div class="player-name">Игрок_3</div>
+                <div class="player-level">Уровень: —</div>
+                <div class="player-coins">Монеты: —</div>
+            </div>
+        </div>
+
+        <div class="player" data-name="игрок_4">
+            <div class="avatar">💎</div>
+            <div class="player-info">
+                <div class="player-name">Игрок_4</div>
+                <div class="player-level">Уровень: —</div>
+                <div class="player-coins">Монеты: —</div>
+            </div>
+        </div>
+
+    </div>
+
+    <p class="empty" id="empty">Игрок не найден.</p>
+
+    <div class="demo">
+        ⚠ Сейчас это макет страницы. Игроки и статистика пока не загружаются с сервера.
+        Позже подключим Minecraft-плагин и API, чтобы здесь отображались настоящие профили.
+    </div>
+
+</main>
+
+<footer>
+    CRYSTAL SMP © 2026
+</footer>
+
+<script>
+const search = document.getElementById("search");
+const players = document.querySelectorAll(".player");
+const empty = document.getElementById("empty");
+
+search.addEventListener("input", () => {
+    const value = search.value.toLowerCase().trim();
+    let visible = 0;
+
+    players.forEach(player => {
+        const name = player.dataset.name;
+        const matches = name.includes(value);
+
+        player.style.display = matches ? "flex" : "none";
+
+        if (matches) visible++;
+    });
+
+    empty.style.display = visible === 0 ? "block" : "none";
+});
+</script>
+
+</body>
+</html>
