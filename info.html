@@ -4,87 +4,542 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>О проекте — CRYSTAL SMP</title>
+<title>О сервере — CRYSTAL SMP</title>
+<meta name="description" content="Узнай больше о Minecraft-проекте CRYSTAL SMP.">
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@500;600;700&display=swap');
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#070b18;color:#f2f7ff;font-family:Manrope,sans-serif}
-a{color:inherit;text-decoration:none}
-.container{width:min(1100px,calc(100% - 40px));margin:auto}
-header{height:76px;border-bottom:1px solid #1b2942;background:#0a1020}
-nav{height:100%;display:flex;align-items:center;justify-content:space-between}
-.logo{font-family:Unbounded,sans-serif;font-size:16px}
-.logo span{color:#75c5ff}
-.back{color:#91caff;font-size:13px}
-main{padding:100px 0}
-.label{color:#66baff;font-size:11px;letter-spacing:3px;font-weight:800}
-h1{font-family:Unbounded,sans-serif;font-size:clamp(35px,6vw,65px);margin:20px 0;line-height:1.2}
-.intro{max-width:680px;color:#9aa9c2;line-height:1.9;font-size:15px}
-.block{margin-top:65px}
-h2{font-family:Unbounded,sans-serif;font-size:25px;margin-bottom:20px}
-p{color:#9aa9c2;line-height:1.9;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:25px}
-.card{background:#0e172b;border:1px solid #1b2b48;padding:25px;border-radius:9px}
-.card h3{font-size:17px;margin-bottom:12px}
-.number{color:#66baff;font-size:11px;letter-spacing:2px;margin-bottom:18px}
-footer{border-top:1px solid #1b2942;padding:30px 0;color:#74839d;font-size:12px;margin-top:80px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}main{padding:65px 0}}
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --blue: #55aaff;
+    --light: #9bd5ff;
+    --background: #050b18;
+    --text: #f3f8ff;
+    --muted: #91a6c5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(ellipse at 50% 0%, #174b8540, transparent 55%),
+        radial-gradient(ellipse at 100% 70%, #103b7430, transparent 45%),
+        #050b18;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, #b7dcff88 50%, transparent),
+        radial-gradient(1px 1px at 70% 20%, #fff 50%, transparent),
+        radial-gradient(2px 2px at 85% 75%, #72baff88 50%, transparent),
+        radial-gradient(1px 1px at 35% 80%, #fff 50%, transparent);
+    background-size: 350px 350px;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    background: #071326c9;
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid #ffffff12;
+}
+
+.nav {
+    max-width: 1200px;
+    height: 78px;
+    padding: 0 25px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.crystal {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(145deg, #c5edff, #3398ff 55%, #1452b6);
+    clip-path: polygon(50% 0, 100% 28%, 83% 100%, 17% 100%, 0 28%);
+    filter: drop-shadow(0 0 12px #3b9dff);
+}
+
+.links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.links a {
+    color: #b5c7df;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.links a:hover,
+.links a.active {
+    color: white;
+}
+
+.nav-btn {
+    padding: 12px 20px;
+    background: #2586e9;
+    border-radius: 9px;
+    color: white;
+    font-weight: 800;
+    font-size: 12px;
+}
+
+.menu-btn {
+    display: none;
+    color: white;
+    background: none;
+    border: 0;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 150px 20px 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: #1684ff18;
+    filter: blur(100px);
+}
+
+.hero-content {
+    position: relative;
+    max-width: 800px;
+}
+
+.tag {
+    display: inline-block;
+    color: #65baff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(38px, 7vw, 72px);
+    line-height: 1.2;
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    color: #65baff;
+    text-shadow: 0 0 40px #268bff70;
+}
+
+.hero p {
+    max-width: 620px;
+    margin: 25px auto 0;
+    color: #9db1cc;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 22px;
+}
+
+.about-section {
+    padding: 50px 0 90px;
+}
+
+.about-card {
+    padding: 40px;
+    border: 1px solid #ffffff13;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #10213b, #091529);
+}
+
+.about-card h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.about-card p {
+    color: #9db1cc;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.value {
+    padding: 27px;
+    border: 1px solid #ffffff12;
+    border-radius: 15px;
+    background: #0b1930;
+    transition: .3s;
+}
+
+.value:hover {
+    transform: translateY(-6px);
+    border-color: #459eff77;
+}
+
+.value-icon {
+    font-size: 30px;
+    margin-bottom: 17px;
+}
+
+.value h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.value p {
+    color: #8da4c2;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.season {
+    padding: 0 0 100px;
+}
+
+.season-box {
+    padding: 45px;
+    border: 1px solid #368ce955;
+    border-radius: 18px;
+    background:
+        radial-gradient(ellipse at 100% 0%, #1a67b535, transparent 65%),
+        #0b1930;
+}
+
+.season-box h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.season-box p {
+    color: #9db1cc;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.season-info {
+    display: flex;
+    gap: 35px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.season-info div {
+    color: #91a6c5;
+    font-size: 12px;
+}
+
+.season-info strong {
+    display: block;
+    color: #8dccff;
+    font-size: 17px;
+    margin-top: 7px;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 23px;
+    border-radius: 9px;
+    background: #2586e9;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.back:hover {
+    transform: translateY(-3px);
+}
+
+footer {
+    padding: 35px 20px;
+    border-top: 1px solid #ffffff12;
+    color: #7187a5;
+    font-size: 12px;
+}
+
+.footer-inner {
+    max-width: 1150px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+@media(max-width: 750px) {
+    .links {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #08162a;
+        flex-direction: column;
+    }
+
+    .links.open {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .values {
+        grid-template-columns: 1fr;
+    }
+
+    .about-card,
+    .season-box {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+}
 </style>
 </head>
+
 <body>
+
+<div class="stars"></div>
+
 <header>
-<div class="container">
-<nav>
-<a class="logo" href="index.html"><span>◈</span> CRYSTAL SMP</a>
-<a class="back" href="index.html">← На главную</a>
-</nav>
-</div>
+    <nav class="nav">
+        <a class="logo" href="index.html">
+            <span class="crystal"></span>
+            CRYSTAL SMP
+        </a>
+
+        <div class="links" id="links">
+            <a href="index.html">Главная</a>
+            <a href="info.html" class="active">О сервере</a>
+            <a href="index.html#server">Подключение</a>
+        </div>
+
+        <div style="display:flex;gap:18px;align-items:center">
+            <a class="nav-btn" href="index.html#server">ИГРАТЬ</a>
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        </div>
+    </nav>
 </header>
 
-<main class="container">
-<div class="label">ИНФОРМАЦИЯ О ПРОЕКТЕ</div>
-<h1>О CRYSTAL SMP</h1>
-<p class="intro">
-CRYSTAL SMP — Minecraft Java сервер, где каждый игрок может выбрать собственный путь.
-Развивайся, строй, торгуй, выполняй задания и играй вместе с друзьями.
-</p>
+<main>
 
-<div class="block">
-<div class="label">01 / НАША ИДЕЯ</div>
-<h2>СОЗДАЙ СВОЮ ИСТОРИЮ</h2>
-<p>Мы хотим создать интересный мир с разными занятиями, системой развития и активным сообществом. Каждый игрок может найти здесь что-то своё.</p>
-</div>
+    <section class="hero">
+        <div class="hero-content">
+            <div class="tag">✦ ЗНАКОМСТВО С ПРОЕКТОМ ✦</div>
 
-<div class="block">
-<div class="label">02 / ОСОБЕННОСТИ</div>
-<h2>ЧТО ЕСТЬ НА СЕРВЕРЕ</h2>
-<div class="grid">
-<div class="card"><div class="number">01 — ВЫЖИВАНИЕ</div><h3>Свободный мир</h3><p>Исследуй мир, строй базы и развивай собственное поселение.</p></div>
-<div class="card"><div class="number">02 — ЭКОНОМИКА</div><h3>Монеты и торговля</h3><p>Зарабатывай монеты, покупай предметы и торгуй с игроками.</p></div>
-<div class="card"><div class="number">03 — РАЗВИТИЕ</div><h3>Уровни и задания</h3><p>Выполняй задания, получай опыт и открывай достижения.</p></div>
-<div class="card"><div class="number">04 — СООБЩЕСТВО</div><h3>Играй вместе</h3><p>Общайся, создавай кланы и участвуй в общих событиях.</p></div>
-</div>
-</div>
+            <h1>
+                О НАШЕМ<br>
+                <span>СЕРВЕРЕ</span>
+            </h1>
 
-<div class="block">
-<div class="label">03 / СЕЗОНЫ</div>
-<h2>НОВАЯ ГЛАВА КАЖДЫЕ 6 МЕСЯЦЕВ</h2>
-<p>Каждый сезон длится шесть месяцев. После сезонного сброса сохраняется 25% монет игрока. Сезонный рейтинг начинается заново, а общий рейтинг остаётся постоянным.</p>
-</div>
+            <p>
+                CRYSTAL SMP — это Minecraft-проект,
+                в котором каждый игрок может создать
+                собственную историю и стать частью
+                большого сообщества.
+            </p>
+        </div>
+    </section>
 
-<div class="block">
-<div class="label">04 / ИНФОРМАЦИЯ</div>
-<h2>ТЕХНИЧЕСКИЕ ДАННЫЕ</h2>
-<p>
-Издание: Minecraft Java Edition<br>
-Версия: 1.21.11<br>
-Адрес: 185.9.145.96:34406
-</p>
-</div>
+    <section class="about-section">
+        <div class="container">
+
+            <div class="about-card">
+                <h2>Что такое CRYSTAL SMP?</h2>
+
+                <p>
+                    Это мир, где обычное выживание превращается
+                    в настоящее приключение. Здесь можно строить,
+                    исследовать территории, развивать собственный
+                    бизнес, объединяться с другими игроками
+                    и участвовать в жизни сервера.
+                    <br><br>
+                    Мы хотим создать место, куда приятно возвращаться,
+                    где у каждого есть свои цели, возможности
+                    и интересные занятия.
+                </p>
+            </div>
+
+            <div class="values">
+
+                <article class="value">
+                    <div class="value-icon">🌌</div>
+                    <h3>Свой мир</h3>
+                    <p>
+                        Исследуй территории, строй дома,
+                        создавай города и оставляй свой след
+                        в истории сервера.
+                    </p>
+                </article>
+
+                <article class="value">
+                    <div class="value-icon">🤝</div>
+                    <h3>Сообщество</h3>
+                    <p>
+                        Находи друзей, создавай команды,
+                        торгуй и вместе достигай новых целей.
+                    </p>
+                </article>
+
+                <article class="value">
+                    <div class="value-icon">💎</div>
+                    <h3>Развитие</h3>
+                    <p>
+                        Получай награды, открывай достижения
+                        и постепенно становись известным
+                        игроком CRYSTAL SMP.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="season">
+        <div class="container">
+            <div class="season-box">
+
+                <div class="tag">СИСТЕМА СЕЗОНОВ</div>
+
+                <h2>Каждый сезон — новая история</h2>
+
+                <p>
+                    На CRYSTAL SMP предусмотрена система сезонов.
+                    Каждый сезон приносит новые цели, соревнования
+                    и возможности для игроков.
+                    Часть прогресса сохраняется, поэтому история
+                    проекта продолжается.
+                </p>
+
+                <div class="season-info">
+                    <div>
+                        Длительность сезона
+                        <strong>6 месяцев</strong>
+                    </div>
+
+                    <div>
+                        Сохранение монет
+                        <strong>25%</strong>
+                    </div>
+
+                    <div>
+                        Общий рейтинг
+                        <strong>Постоянный</strong>
+                    </div>
+                </div>
+
+                <a href="index.html" class="back">← НА ГЛАВНУЮ</a>
+
+            </div>
+        </div>
+    </section>
+
 </main>
 
 <footer>
-<div class="container">© 2026 CRYSTAL SMP · <a href="index.html">Главная страница</a></div>
+    <div class="footer-inner">
+
+        <a class="logo" href="index.html">
+            <span class="crystal"></span>
+            CRYSTAL SMP
+        </a>
+
+        <div class="footer-links">
+            <a href="index.html">Главная</a>
+            <a href="info.html">О сервере</a>
+        </div>
+
+        <span>© 2026 CRYSTAL SMP</span>
+
+    </div>
 </footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById('links').classList.toggle('open');
+}
+</script>
+
 </body>
 </html>
