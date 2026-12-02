@@ -143,6 +143,8 @@ h1 {
     border: 1px solid #ffffff12;
     border-radius: 15px;
     transition: .25s;
+    text-decoration: none;
+    color: inherit;
 }
 
 .player:hover {
@@ -155,11 +157,10 @@ h1 {
     width: 58px;
     height: 58px;
     flex-shrink: 0;
-    display: grid;
-    place-items: center;
+    display: block;
+    object-fit: cover;
     border-radius: 13px;
     background: linear-gradient(135deg, #1766a5, #123050);
-    font-size: 27px;
 }
 
 .player-info {
@@ -282,47 +283,51 @@ footer {
 
     <h2 class="section-title">Список игроков</h2>
 
-    
-<div class="players" id="players">
+    <div class="players" id="players">
 
-    <a href="player.html?name=Игрок_1" class="player" data-name="игрок_1">
-        <div class="avatar">💎</div>
-        <div class="player-info">
-            <div class="player-name">Игрок_1</div>
-            <div class="player-level">Уровень: —</div>
-            <div class="player-coins">Монеты: —</div>
-        </div>
-    </a>
+        <a href="player.html?name=Игрок_1" class="player" data-name="игрок_1">
+            <img class="avatar" src="https://minotar.net/helm/Steve/125.png" alt="Голова игрока">
+            <div class="player-info">
+                <div class="player-name">Игрок_1</div>
+                <div class="player-level">Уровень: —</div>
+                <div class="player-coins">Монеты: —</div>
+            </div>
+        </a>
 
-    <a href="player.html?name=Игрок_2" class="player" data-name="игрок_2">
-        <div class="avatar">💎</div>
-        <div class="player-info">
-            <div class="player-name">Игрок_2</div>
-            <div class="player-level">Уровень: —</div>
-            <div class="player-coins">Монеты: —</div>
-        </div>
-    </a>
+        <a href="player.html?name=Игрок_2" class="player" data-name="игрок_2">
+            <img class="avatar" src="https://minotar.net/helm/Steve/125.png" alt="Голова игрока">
+            <div class="player-info">
+                <div class="player-name">Игрок_2</div>
+                <div class="player-level">Уровень: —</div>
+                <div class="player-coins">Монеты: —</div>
+            </div>
+        </a>
 
-    <a href="player.html?name=Игрок_3" class="player" data-name="игрок_3">
-        <div class="avatar">💎</div>
-        <div class="player-info">
-            <div class="player-name">Игрок_3</div>
-            <div class="player-level">Уровень: —</div>
-            <div class="player-coins">Монеты: —</div>
-        </div>
-    </a>
+        <a href="player.html?name=Игрок_3" class="player" data-name="игрок_3">
+            <img class="avatar" src="https://minotar.net/helm/Steve/125.png" alt="Голова игрока">
+            <div class="player-info">
+                <div class="player-name">Игрок_3</div>
+                <div class="player-level">Уровень: —</div>
+                <div class="player-coins">Монеты: —</div>
+            </div>
+        </a>
 
-    <a href="player.html?name=Игрок_4" class="player" data-name="игрок_4">
-        <div class="avatar">💎</div>
-        <div class="player-info">
-            <div class="player-name">Игрок_4</div>
-            <div class="player-level">Уровень: —</div>
-            <div class="player-coins">Монеты: —</div>
-        </div>
-    </a>
+        <a href="player.html?name=Игрок_4" class="player" data-name="игрок_4">
+            <img class="avatar" src="https://minotar.net/helm/Steve/125.png" alt="Голова игрока">
+            <div class="player-info">
+                <div class="player-name">Игрок_4</div>
+                <div class="player-level">Уровень: —</div>
+                <div class="player-coins">Монеты: —</div>
+            </div>
+        </a>
 
-</div>
+    </div>
 
+    <div class="empty" id="empty">
+        Игрок не найден.
+    </div>
+
+    <div class="demo">
         ⚠ Сейчас это макет страницы. Игроки и статистика пока не загружаются с сервера.
         Позже подключим Minecraft-плагин и API, чтобы здесь отображались настоящие профили.
     </div>
