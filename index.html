@@ -10,352 +10,413 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html { scroll-behavior: smooth; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
 
 body {
-    background: #050b18;
-    color: #f3f8ff;
-    font-family: 'Manrope', sans-serif;
-    overflow-x: hidden;
+    background:#050b18;
+    color:#f3f8ff;
+    font-family:'Manrope',sans-serif;
+    overflow-x:hidden;
 }
 
-a {
-    color: inherit;
-    text-decoration: none;
-}
+a { color:inherit; text-decoration:none; }
 
 body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -2;
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-2;
     background:
-        radial-gradient(ellipse at 50% 0%, #174b8540, transparent 55%),
-        radial-gradient(ellipse at 100% 70%, #103b7430, transparent 45%),
+        radial-gradient(ellipse at 50% 0%,#174b8540,transparent 55%),
+        radial-gradient(ellipse at 100% 70%,#103b7430,transparent 45%),
         #050b18;
 }
 
 .stars {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
     background-image:
-        radial-gradient(2px 2px at 20% 30%, #b7dcff88 50%, transparent),
-        radial-gradient(1px 1px at 70% 20%, #fff 50%, transparent),
-        radial-gradient(2px 2px at 85% 75%, #72baff88 50%, transparent),
-        radial-gradient(1px 1px at 35% 80%, #fff 50%, transparent);
-    background-size: 350px 350px;
+        radial-gradient(2px 2px at 20% 30%,#b7dcff88 50%,transparent),
+        radial-gradient(1px 1px at 70% 20%,#fff 50%,transparent),
+        radial-gradient(2px 2px at 85% 75%,#72baff88 50%,transparent),
+        radial-gradient(1px 1px at 35% 80%,#fff 50%,transparent);
+    background-size:350px 350px;
 }
 
 header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 10;
-    background: #071326c9;
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid #ffffff12;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:10;
+    background:#071326c9;
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid #ffffff12;
 }
 
 .nav {
-    max-width: 1200px;
-    height: 78px;
-    padding: 0 25px;
-    margin: auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    max-width:1200px;
+    height:78px;
+    padding:0 25px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
 }
 
 .logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-family: 'Unbounded', sans-serif;
-    font-size: 17px;
-    font-weight: 800;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-family:'Unbounded',sans-serif;
+    font-size:17px;
+    font-weight:800;
 }
 
 .crystal-small {
-    width: 34px;
-    height: 34px;
-    background: linear-gradient(145deg, #c5edff, #3398ff 55%, #1452b6);
-    clip-path: polygon(50% 0, 100% 28%, 83% 100%, 17% 100%, 0 28%);
-    filter: drop-shadow(0 0 12px #3b9dff);
+    width:34px;
+    height:34px;
+    background:linear-gradient(145deg,#c5edff,#3398ff 55%,#1452b6);
+    clip-path:polygon(50% 0,100% 28%,83% 100%,17% 100%,0 28%);
+    filter:drop-shadow(0 0 12px #3b9dff);
 }
 
 .links {
-    display: flex;
-    gap: 30px;
-    align-items: center;
+    display:flex;
+    gap:30px;
+    align-items:center;
 }
 
 .links a {
-    color: #b5c7df;
-    font-size: 13px;
-    transition: .2s;
+    color:#b5c7df;
+    font-size:13px;
+    transition:.2s;
 }
 
-.links a:hover { color: white; }
+.links a:hover { color:white; }
 
 .nav-btn {
-    padding: 12px 20px;
-    background: #2586e9;
-    border-radius: 9px;
-    color: white;
-    font-weight: 800;
-    font-size: 12px;
+    padding:12px 20px;
+    background:#2586e9;
+    border-radius:9px;
+    color:white;
+    font-weight:800;
+    font-size:12px;
 }
 
 .menu-btn {
-    display: none;
-    color: white;
-    background: none;
-    border: 0;
-    font-size: 25px;
-    cursor: pointer;
+    display:none;
+    color:white;
+    background:none;
+    border:0;
+    font-size:25px;
+    cursor:pointer;
 }
 
 .hero {
-    min-height: 760px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 150px 20px 100px;
-    position: relative;
-    overflow: hidden;
+    min-height:760px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:150px 20px 100px;
+    position:relative;
+    overflow:hidden;
 }
 
 .hero::before {
-    content: "";
-    position: absolute;
-    width: 550px;
-    height: 550px;
-    border-radius: 50%;
-    background: #1684ff18;
-    filter: blur(100px);
+    content:"";
+    position:absolute;
+    width:550px;
+    height:550px;
+    border-radius:50%;
+    background:#1684ff18;
+    filter:blur(100px);
 }
 
 .hero-content {
-    position: relative;
-    max-width: 850px;
+    position:relative;
+    max-width:850px;
 }
 
 .hero-crystal {
-    width: 105px;
-    height: 130px;
-    margin: 0 auto 35px;
-    background: linear-gradient(140deg, #e0f6ff, #55baff 45%, #1352bd);
-    clip-path: polygon(50% 0, 100% 28%, 80% 100%, 20% 100%, 0 28%);
-    filter: drop-shadow(0 0 35px #319dff);
-    animation: float 4s ease-in-out infinite;
+    width:105px;
+    height:130px;
+    margin:0 auto 35px;
+    background:linear-gradient(140deg,#e0f6ff,#55baff 45%,#1352bd);
+    clip-path:polygon(50% 0,100% 28%,80% 100%,20% 100%,0 28%);
+    filter:drop-shadow(0 0 35px #319dff);
+    animation:float 4s ease-in-out infinite;
 }
 
 @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-17px); }
+    0%,100% { transform:translateY(0); }
+    50% { transform:translateY(-17px); }
 }
 
 .eyebrow {
-    display: inline-block;
-    padding: 9px 17px;
-    border: 1px solid #59aaff55;
-    border-radius: 30px;
-    background: #1684ff12;
-    color: #91cbff;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    margin-bottom: 28px;
+    display:inline-block;
+    padding:9px 17px;
+    border:1px solid #59aaff55;
+    border-radius:30px;
+    background:#1684ff12;
+    color:#91cbff;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:2px;
+    margin-bottom:28px;
 }
 
 .hero h1 {
-    font-family: 'Unbounded', sans-serif;
-    font-size: clamp(43px, 8vw, 88px);
-    line-height: 1.15;
-    font-weight: 800;
-    letter-spacing: -5px;
+    font-family:'Unbounded',sans-serif;
+    font-size:clamp(43px,8vw,88px);
+    line-height:1.15;
+    font-weight:800;
+    letter-spacing:-5px;
 }
 
 .hero h1 span {
-    color: #65baff;
-    text-shadow: 0 0 45px #268bff80;
+    color:#65baff;
+    text-shadow:0 0 45px #268bff80;
 }
 
 .hero p {
-    color: #9db1cc;
-    max-width: 570px;
-    margin: 25px auto 35px;
-    line-height: 1.9;
-    font-size: 15px;
+    color:#9db1cc;
+    max-width:570px;
+    margin:25px auto 35px;
+    line-height:1.9;
+    font-size:15px;
 }
 
 .actions {
-    display: flex;
-    gap: 14px;
-    justify-content: center;
-    flex-wrap: wrap;
+    display:flex;
+    gap:14px;
+    justify-content:center;
+    flex-wrap:wrap;
 }
 
-.primary, .secondary {
-    padding: 16px 28px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 800;
-    transition: .25s;
+.primary,.secondary {
+    padding:16px 28px;
+    border-radius:10px;
+    font-size:13px;
+    font-weight:800;
+    transition:.25s;
 }
 
 .primary {
-    background: linear-gradient(120deg, #328eff, #1764d4);
-    box-shadow: 0 8px 35px #2586e955;
+    background:linear-gradient(120deg,#328eff,#1764d4);
+    box-shadow:0 8px 35px #2586e955;
 }
 
 .secondary {
-    border: 1px solid #ffffff25;
-    background: #ffffff08;
+    border:1px solid #ffffff25;
+    background:#ffffff08;
 }
 
-.primary:hover, .secondary:hover {
-    transform: translateY(-4px);
-}
+.primary:hover,.secondary:hover { transform:translateY(-4px); }
 
-.server-section {
-    padding: 70px 20px 100px;
-}
+.server-section { padding:70px 20px 100px; }
 
 .server-box {
-    max-width: 850px;
-    margin: auto;
-    text-align: center;
-    padding: 60px 25px;
-    border: 1px solid #368ce955;
-    border-radius: 22px;
+    max-width:850px;
+    margin:auto;
+    text-align:center;
+    padding:60px 25px;
+    border:1px solid #368ce955;
+    border-radius:22px;
     background:
-        radial-gradient(ellipse at center, #1a67b535, transparent 70%),
+        radial-gradient(ellipse at center,#1a67b535,transparent 70%),
         #0b1930;
 }
 
 .tag {
-    color: #65baff;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
+    color:#65baff;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:2px;
 }
 
 .server-box h2 {
-    font-family: 'Unbounded', sans-serif;
-    font-size: clamp(25px, 5vw, 40px);
-    margin-top: 15px;
+    font-family:'Unbounded',sans-serif;
+    font-size:clamp(25px,5vw,40px);
+    margin-top:15px;
 }
 
 .server-box p {
-    color: #9db1cc;
-    margin: 18px 0 28px;
-    font-size: 14px;
-    line-height: 1.8;
+    color:#9db1cc;
+    margin:18px 0 28px;
+    font-size:14px;
+    line-height:1.8;
 }
 
 .server-ip {
-    display: inline-flex;
-    align-items: center;
-    gap: 15px;
-    padding: 15px 22px;
-    background: #050d1c;
-    border: 1px solid #ffffff20;
-    border-radius: 10px;
-    font-weight: 800;
-    color: #8dccff;
-    margin-bottom: 25px;
+    display:inline-flex;
+    align-items:center;
+    gap:15px;
+    padding:15px 22px;
+    background:#050d1c;
+    border:1px solid #ffffff20;
+    border-radius:10px;
+    font-weight:800;
+    color:#8dccff;
+    margin-bottom:25px;
 }
 
 .server-ip button {
-    border: 0;
-    background: #2586e9;
-    color: white;
-    padding: 9px 13px;
-    border-radius: 7px;
-    font-weight: 800;
-    cursor: pointer;
+    border:0;
+    background:#2586e9;
+    color:white;
+    padding:9px 13px;
+    border-radius:7px;
+    font-weight:800;
+    cursor:pointer;
 }
 
 .server-details {
-    display: flex;
-    justify-content: center;
-    gap: 35px;
-    flex-wrap: wrap;
-    margin-top: 25px;
+    display:flex;
+    justify-content:center;
+    gap:35px;
+    flex-wrap:wrap;
+    margin-top:25px;
 }
 
 .detail {
-    color: #91a6c5;
-    font-size: 12px;
+    color:#91a6c5;
+    font-size:12px;
 }
 
 .detail strong {
-    display: block;
-    color: #8dccff;
-    font-size: 16px;
-    margin-top: 7px;
+    display:block;
+    color:#8dccff;
+    font-size:16px;
+    margin-top:7px;
+}
+
+/* Живой статус сервера */
+
+.live-status {
+    max-width:600px;
+    margin:35px auto 0;
+    padding:25px;
+    background:#050d1caa;
+    border:1px solid #368ce955;
+    border-radius:15px;
+}
+
+.status-line {
+    color:#9db1cc;
+    font-size:13px;
+}
+
+.status-line strong {
+    color:#ffc96b;
+    margin-left:7px;
+}
+
+.status-line strong.online { color:#55e69a; }
+.status-line strong.offline { color:#ff7272; }
+
+.live-count {
+    font-family:'Unbounded',sans-serif;
+    font-size:32px;
+    color:#8dccff;
+    margin-top:18px;
+}
+
+.live-count small {
+    display:block;
+    font-family:'Manrope',sans-serif;
+    color:#91a6c5;
+    font-size:12px;
+    margin-top:7px;
+}
+
+.player-list {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:22px;
+}
+
+.player-online {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:8px 12px;
+    background:#102747;
+    border:1px solid #368ce944;
+    border-radius:9px;
+    color:#d9edff;
+    font-size:12px;
+}
+
+.player-online img {
+    width:30px;
+    height:30px;
+    image-rendering:pixelated;
+    border-radius:5px;
+}
+
+.no-players {
+    color:#91a6c5;
+    font-size:12px;
+}
+
+.last-update {
+    color:#7187a5;
+    font-size:10px;
+    margin-top:18px;
 }
 
 footer {
-    padding: 35px 20px;
-    border-top: 1px solid #ffffff12;
-    color: #7187a5;
-    font-size: 12px;
+    padding:35px 20px;
+    border-top:1px solid #ffffff12;
+    color:#7187a5;
+    font-size:12px;
 }
 
 .footer-inner {
-    max-width: 1150px;
-    margin: auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
+    max-width:1150px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
 }
 
 .footer-links {
-    display: flex;
-    gap: 20px;
+    display:flex;
+    gap:20px;
 }
 
-.footer-links a:hover { color: white; }
+.footer-links a:hover { color:white; }
 
-@media(max-width: 750px) {
+@media(max-width:750px) {
     .links {
-        display: none;
-        position: absolute;
-        top: 78px;
-        left: 0;
-        width: 100%;
-        padding: 25px;
-        background: #08162a;
-        flex-direction: column;
+        display:none;
+        position:absolute;
+        top:78px;
+        left:0;
+        width:100%;
+        padding:25px;
+        background:#08162a;
+        flex-direction:column;
     }
 
-    .links.open { display: flex; }
-
-    .menu-btn { display: block; }
-
-    .hero h1 { letter-spacing: -2px; }
-
-    .server-details { gap: 20px; }
+    .links.open { display:flex; }
+    .menu-btn { display:block; }
+    .hero h1 { letter-spacing:-2px; }
+    .server-details { gap:20px; }
 }
 </style>
 </head>
 
 <body>
-
 <div class="stars"></div>
 
 <header>
@@ -380,10 +441,8 @@ footer {
 </header>
 
 <main>
-
     <section class="hero">
         <div class="hero-content">
-
             <div class="hero-crystal"></div>
 
             <div class="eyebrow">
@@ -405,13 +464,11 @@ footer {
                 <a href="#server" class="primary">НАЧАТЬ ИГРАТЬ →</a>
                 <a href="info.html" class="secondary">О СЕРВЕРЕ</a>
             </div>
-
         </div>
     </section>
 
     <section class="server-section" id="server">
         <div class="server-box">
-
             <div class="tag">ПРИСОЕДИНЯЙСЯ К НАМ</div>
 
             <h2>ТВОЁ ПРИКЛЮЧЕНИЕ НАЧИНАЕТСЯ ЗДЕСЬ</h2>
@@ -422,14 +479,14 @@ footer {
             </p>
 
             <div class="server-ip">
-                <span id="ip">IP_СЕРВЕРА</span>
+                <span id="ip">185.9.145.96:34406</span>
                 <button onclick="copyIP()">КОПИРОВАТЬ</button>
             </div>
 
             <div class="server-details">
                 <div class="detail">
                     Версия
-                    <strong>1.21.11</strong>
+                    <strong id="serverVersion">1.21.11</strong>
                 </div>
 
                 <div class="detail">
@@ -443,14 +500,30 @@ footer {
                 </div>
             </div>
 
+            <div class="live-status">
+                <div class="status-line">
+                    Статус сервера:
+                    <strong id="statusText">ПРОВЕРКА...</strong>
+                </div>
+
+                <div class="live-count">
+                    <span id="onlinePlayers">—</span> /
+                    <span id="maxPlayers">—</span>
+                    <small>игроков онлайн</small>
+                </div>
+
+                <div class="player-list" id="playerList">
+                    <span class="no-players">Загружаем игроков...</span>
+                </div>
+
+                <div class="last-update" id="lastUpdate"></div>
+            </div>
         </div>
     </section>
-
 </main>
 
 <footer>
     <div class="footer-inner">
-
         <a class="logo" href="index.html">
             <span class="crystal-small"></span>
             CRYSTAL SMP
@@ -463,29 +536,104 @@ footer {
         </div>
 
         <span>© 2026 CRYSTAL SMP</span>
-
     </div>
 </footer>
 
 <script>
+const SERVER_IP = "185.9.145.96:34406";
+const API_URL = "https://api.mcstatus.io/v2/status/java/" + SERVER_IP;
+
 function toggleMenu() {
     document.getElementById('links').classList.toggle('open');
 }
 
 function copyIP() {
-    const ip = document.getElementById('ip').textContent;
-
-    if (ip === 'IP_СЕРВЕРА') {
-        alert('Сначала добавим настоящий IP сервера!');
-        return;
-    }
-
-    navigator.clipboard.writeText(ip).then(() => {
-        alert('IP скопирован!');
-    }).catch(() => {
-        alert('Не удалось скопировать IP.');
-    });
+    navigator.clipboard.writeText(SERVER_IP)
+        .then(() => alert('IP скопирован!'))
+        .catch(() => alert('Не удалось скопировать IP.'));
 }
+
+async function updateServerStatus() {
+    const statusText = document.getElementById("statusText");
+    const onlinePlayers = document.getElementById("onlinePlayers");
+    const maxPlayers = document.getElementById("maxPlayers");
+    const playerList = document.getElementById("playerList");
+    const lastUpdate = document.getElementById("lastUpdate");
+    const version = document.getElementById("serverVersion");
+
+    try {
+        const response = await fetch(API_URL);
+
+        if (!response.ok) throw new Error("Ошибка API");
+
+        const data = await response.json();
+
+        if (data.online) {
+            statusText.textContent = "ONLINE";
+            statusText.className = "online";
+
+            onlinePlayers.textContent = data.players.online;
+            maxPlayers.textContent = data.players.max;
+
+            if (data.version?.name_clean) {
+                version.textContent = data.version.name_clean;
+            }
+
+            playerList.replaceChildren();
+
+            const players = data.players.list || [];
+
+            if (players.length > 0) {
+                players.forEach(player => {
+                    const item = document.createElement("div");
+                    item.className = "player-online";
+
+                    const avatar = document.createElement("img");
+                    avatar.src = "https://minotar.net/helm/" +
+                        encodeURIComponent(player.name_clean) + "/46.png";
+                    avatar.alt = "";
+
+                    const name = document.createElement("span");
+                    name.textContent = player.name_clean;
+
+                    item.append(avatar, name);
+                    playerList.appendChild(item);
+                });
+            } else {
+                playerList.innerHTML =
+                    '<span class="no-players">Пока никто не играет</span>';
+            }
+        } else {
+            statusText.textContent = "OFFLINE";
+            statusText.className = "offline";
+
+            onlinePlayers.textContent = "0";
+            maxPlayers.textContent = data.players?.max ?? "—";
+
+            playerList.innerHTML =
+                '<span class="no-players">Сервер сейчас недоступен</span>';
+        }
+
+        lastUpdate.textContent =
+            "Последняя проверка: " +
+            new Date().toLocaleTimeString("ru-RU");
+
+    } catch (error) {
+        statusText.textContent = "НЕТ СВЯЗИ";
+        statusText.className = "offline";
+
+        onlinePlayers.textContent = "—";
+        maxPlayers.textContent = "—";
+
+        playerList.innerHTML =
+            '<span class="no-players">Не удалось получить данные сервера</span>';
+
+        lastUpdate.textContent = "Не удалось обновить статус";
+    }
+}
+
+updateServerStatus();
+setInterval(updateServerStatus, 30000);
 </script>
 
 </body>
