@@ -322,6 +322,10 @@ const player = params.get("name");
 
 if (player && /^[a-zA-Z0-9_]{1,16}$/.test(player)) {
     document.getElementById("nickname").textContent = player;
+
+    document.getElementById("playerAvatar").src =
+        "https://minotar.net/helm/" + encodeURIComponent(player) + "/125.png";
+}
 }
 </script>
 
