@@ -4,322 +4,503 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CRYSTAL SMP — Minecraft</title>
+<title>CRYSTAL SMP — Minecraft сервер</title>
+<meta name="description" content="Добро пожаловать на CRYSTAL SMP — твой новый мир Minecraft.">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
-  min-height:100vh;
-  background:
-    radial-gradient(ellipse at 75% 35%,rgba(42,110,210,.17),transparent 38%),
-    #070b18;
-  color:#f2f7ff;
-  font-family:Manrope,sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-a{text-decoration:none;color:inherit}
-
-.container{
-  width:min(1160px,calc(100% - 40px));
-  margin:auto;
+html {
+    scroll-behavior: smooth;
 }
 
-/* ШАПКА */
-
-header{
-  height:76px;
-  border-bottom:1px solid rgba(150,190,255,.13);
-  background:rgba(7,11,24,.8);
-  backdrop-filter:blur(16px);
+body {
+    background: #050b18;
+    color: #f3f8ff;
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
 }
 
-.nav{
-  height:100%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:25px;
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
-.logo{
-  font-family:Unbounded,sans-serif;
-  font-size:17px;
-  letter-spacing:1px;
-  white-space:nowrap;
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(ellipse at 50% 0%, #174b8540, transparent 55%),
+        radial-gradient(ellipse at 100% 70%, #103b7430, transparent 45%),
+        #050b18;
 }
 
-.logo span{color:#75c5ff}
-
-.nav-links{
-  display:flex;
-  align-items:center;
-  gap:25px;
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, #b7dcff88 50%, transparent),
+        radial-gradient(1px 1px at 70% 20%, #fff 50%, transparent),
+        radial-gradient(2px 2px at 85% 75%, #72baff88 50%, transparent),
+        radial-gradient(1px 1px at 35% 80%, #fff 50%, transparent);
+    background-size: 350px 350px;
 }
 
-.nav-links a{
-  color:#9eacc4;
-  font-size:12px;
-  transition:.2s;
-  white-space:nowrap;
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    background: #071326c9;
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid #ffffff12;
 }
 
-.nav-links a:hover{color:#fff}
-
-/* ГЛАВНЫЙ ЭКРАН */
-
-main{
-  min-height:calc(100vh - 76px);
-  display:flex;
-  align-items:center;
-  position:relative;
-  overflow:hidden;
+.nav {
+    max-width: 1200px;
+    height: 78px;
+    padding: 0 25px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.content{
-  position:relative;
-  z-index:2;
-  padding:100px 0;
-  max-width:690px;
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
 }
 
-.label{
-  color:#75bfff;
-  font-size:11px;
-  letter-spacing:3px;
-  font-weight:800;
+.crystal-small {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(145deg, #c5edff, #3398ff 55%, #1452b6);
+    clip-path: polygon(50% 0, 100% 28%, 83% 100%, 17% 100%, 0 28%);
+    filter: drop-shadow(0 0 12px #3b9dff);
 }
 
-h1{
-  font-family:Unbounded,sans-serif;
-  font-size:clamp(52px,9vw,100px);
-  line-height:1.1;
-  letter-spacing:-5px;
-  margin-top:27px;
+.links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
 }
 
-.description{
-  color:#9baac2;
-  max-width:510px;
-  font-size:15px;
-  line-height:1.9;
-  margin-top:28px;
+.links a {
+    color: #b5c7df;
+    font-size: 13px;
+    transition: .2s;
 }
 
-.actions{
-  display:flex;
-  gap:13px;
-  flex-wrap:wrap;
-  margin-top:35px;
+.links a:hover {
+    color: white;
 }
 
-.primary,.secondary{
-  padding:14px 21px;
-  border-radius:7px;
-  font-size:13px;
-  font-weight:800;
-  transition:.2s;
+.nav-btn {
+    padding: 12px 20px;
+    background: #2586e9;
+    border-radius: 9px;
+    color: white;
+    font-weight: 800;
+    font-size: 12px;
 }
 
-.primary{
-  background:linear-gradient(110deg,#a3eaff,#5baaff);
-  color:#061226;
+.menu-btn {
+    display: none;
+    color: white;
+    background: none;
+    border: 0;
+    font-size: 25px;
+    cursor: pointer;
 }
 
-.secondary{
-  border:1px solid rgba(150,190,255,.2);
-  color:#d9e9ff;
+.hero {
+    min-height: 760px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 150px 20px 100px;
+    position: relative;
+    overflow: hidden;
 }
 
-.primary:hover,.secondary:hover{
-  transform:translateY(-3px);
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    border-radius: 50%;
+    background: #1684ff18;
+    filter: blur(100px);
 }
 
-/* ИНФОРМАЦИЯ */
-
-.status{
-  display:flex;
-  gap:27px;
-  flex-wrap:wrap;
-  margin-top:65px;
+.hero-content {
+    position: relative;
+    max-width: 850px;
 }
 
-.status-item{
-  border-left:1px solid rgba(150,190,255,.2);
-  padding-left:15px;
+.hero-crystal {
+    width: 105px;
+    height: 130px;
+    margin: 0 auto 35px;
+    background: linear-gradient(140deg, #e0f6ff, #55baff 45%, #1352bd);
+    clip-path: polygon(50% 0, 100% 28%, 80% 100%, 20% 100%, 0 28%);
+    filter: drop-shadow(0 0 35px #319dff);
+    animation: float 4s ease-in-out infinite;
 }
 
-.status-item strong{
-  display:block;
-  font-size:17px;
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-17px); }
 }
 
-.status-item small{
-  color:#8494af;
-  font-size:10px;
-  letter-spacing:1px;
+.eyebrow {
+    display: inline-block;
+    padding: 9px 17px;
+    border: 1px solid #59aaff55;
+    border-radius: 30px;
+    background: #1684ff12;
+    color: #91cbff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
 }
 
-/* КРИСТАЛЛ */
-
-.art{
-  position:absolute;
-  right:5%;
-  top:50%;
-  transform:translateY(-50%);
-  width:350px;
-  height:420px;
-  display:grid;
-  place-items:center;
+.hero h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(43px, 8vw, 88px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -5px;
 }
 
-.crystal{
-  width:190px;
-  height:290px;
-  background:linear-gradient(
-    130deg,
-    #e6fcff,
-    #8ddaff 25%,
-    #398be8 55%,
-    #153c91 80%,
-    #8edcff
-  );
-  clip-path:polygon(
-    50% 0,
-    100% 25%,
-    82% 82%,
-    50% 100%,
-    18% 82%,
-    0 25%
-  );
-  filter:drop-shadow(0 0 35px rgba(71,169,255,.55));
-  animation:float 5s ease-in-out infinite;
+.hero h1 span {
+    color: #65baff;
+    text-shadow: 0 0 45px #268bff80;
 }
 
-.orbit{
-  position:absolute;
-  width:330px;
-  height:120px;
-  border:1px solid rgba(116,196,255,.3);
-  border-radius:50%;
-  transform:rotate(-25deg);
+.hero p {
+    color: #9db1cc;
+    max-width: 570px;
+    margin: 25px auto 35px;
+    line-height: 1.9;
+    font-size: 15px;
 }
 
-.orbit.two{
-  transform:rotate(55deg);
-  width:280px;
-  height:150px;
+.actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
-@keyframes float{
-  50%{transform:translateY(-17px) rotate(3deg)}
+.primary,
+.secondary {
+    padding: 16px 28px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .25s;
 }
 
-/* ТЕЛЕФОНЫ */
-
-@media(max-width:900px){
-  .nav-links{gap:13px}
-  .nav-links a{font-size:11px}
-  .art{right:-100px;opacity:.3}
+.primary {
+    background: linear-gradient(120deg, #328eff, #1764d4);
+    box-shadow: 0 8px 35px #2586e955;
 }
 
-@media(max-width:650px){
-  header{height:auto;min-height:76px}
-  .nav{
-    padding:18px 0;
-    align-items:flex-start;
-    flex-direction:column;
-  }
-  .nav-links{
-    width:100%;
-    flex-wrap:wrap;
-    gap:14px 20px;
-  }
-  .nav-links a{font-size:12px}
-  main{min-height:calc(100vh - 125px)}
-  .art{right:-150px;opacity:.2}
-  .content{padding:80px 0}
-  h1{letter-spacing:-3px}
-  .status{gap:17px}
-  .description{font-size:14px}
+.secondary {
+    border: 1px solid #ffffff25;
+    background: #ffffff08;
+}
+
+.primary:hover,
+.secondary:hover {
+    transform: translateY(-4px);
+}
+
+.server-section {
+    padding: 70px 20px 100px;
+}
+
+.server-box {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    padding: 60px 25px;
+    border: 1px solid #368ce955;
+    border-radius: 22px;
+    background:
+        radial-gradient(ellipse at center, #1a67b535, transparent 70%),
+        #0b1930;
+}
+
+.tag {
+    color: #65baff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.server-box h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(25px, 5vw, 40px);
+    margin-top: 15px;
+}
+
+.server-box p {
+    color: #9db1cc;
+    margin: 18px 0 28px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.server-ip {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 22px;
+    background: #050d1c;
+    border: 1px solid #ffffff20;
+    border-radius: 10px;
+    font-weight: 800;
+    color: #8dccff;
+    margin-bottom: 25px;
+}
+
+.server-ip button {
+    border: 0;
+    background: #2586e9;
+    color: white;
+    padding: 9px 13px;
+    border-radius: 7px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.server-details {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.detail {
+    color: #91a6c5;
+    font-size: 12px;
+}
+
+.detail strong {
+    display: block;
+    color: #8dccff;
+    font-size: 16px;
+    margin-top: 7px;
+}
+
+footer {
+    padding: 35px 20px;
+    border-top: 1px solid #ffffff12;
+    color: #7187a5;
+    font-size: 12px;
+}
+
+.footer-inner {
+    max-width: 1150px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+@media(max-width: 750px) {
+    .links {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #08162a;
+        flex-direction: column;
+    }
+
+    .links.open {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .server-details {
+        gap: 20px;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<div class="stars"></div>
+
 <header>
-  <div class="container nav">
+    <nav class="nav">
+        <a class="logo" href="index.html">
+            <span class="crystal-small"></span>
+            CRYSTAL SMP
+        </a>
 
-    <a class="logo" href="index.html">
-      <span>◈</span> CRYSTAL SMP
-    </a>
+        <div class="links" id="links">
+            <a href="index.html">Главная</a>
+            <a href="info.html">О сервере</a>
+            <a href="#server">Подключение</a>
+        </div>
 
-    <nav class="nav-links">
-      <a href="info.html">О проекте</a>
-      <a href="features.html">Игровые системы</a>
-      <a href="economy.html">Экономика</a>
-      <a href="news.html">Новости</a>
-      <a href="join.html">Подключение</a>
+        <div style="display:flex;gap:18px;align-items:center">
+            <a class="nav-btn" href="#server">ИГРАТЬ</a>
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        </div>
     </nav>
-
-  </div>
 </header>
 
 <main>
-  <div class="container">
 
-    <div class="content">
+    <section class="hero">
+        <div class="hero-content">
 
-      <div class="label">
-        МИР CRYSTAL SMP · MINECRAFT JAVA
-      </div>
+            <div class="hero-crystal"></div>
 
-      <h1>
-        CRYSTAL<br>
-        SMP
-      </h1>
+            <div class="eyebrow">
+                ✦ ДОБРО ПОЖАЛОВАТЬ В CRYSTAL SMP ✦
+            </div>
 
-      <p class="description">
-        Создавай свою историю, развивайся, объединяйся с другими игроками
-        и открывай новые возможности в мире CRYSTAL SMP.
-      </p>
+            <h1>
+                ТВОЙ МИР.<br>
+                <span>ТВОИ ПРАВИЛА.</span>
+            </h1>
 
-      <div class="actions">
-        <a class="primary" href="join.html">Начать играть</a>
-        <a class="secondary" href="info.html">Узнать о сервере</a>
-      </div>
+            <p>
+                Создавай собственную историю, развивайся,
+                объединяйся с друзьями и открывай для себя
+                новые возможности в мире CRYSTAL SMP.
+            </p>
 
-      <div class="status">
+            <div class="actions">
+                <a href="#server" class="primary">НАЧАТЬ ИГРАТЬ →</a>
+                <a href="info.html" class="secondary">О СЕРВЕРЕ</a>
+            </div>
 
-        <div class="status-item">
-          <strong>1.21.11</strong>
-          <small>ВЕРСИЯ</small>
         </div>
+    </section>
 
-        <div class="status-item">
-          <strong>JAVA</strong>
-          <small>ИЗДАНИЕ</small>
+    <section class="server-section" id="server">
+        <div class="server-box">
+
+            <div class="tag">ПРИСОЕДИНЯЙСЯ К НАМ</div>
+
+            <h2>ТВОЁ ПРИКЛЮЧЕНИЕ НАЧИНАЕТСЯ ЗДЕСЬ</h2>
+
+            <p>
+                Подготовь Minecraft и присоединяйся
+                к сообществу CRYSTAL SMP.
+            </p>
+
+            <div class="server-ip">
+                <span id="ip">IP_СЕРВЕРА</span>
+                <button onclick="copyIP()">КОПИРОВАТЬ</button>
+            </div>
+
+            <div class="server-details">
+                <div class="detail">
+                    Версия
+                    <strong>1.21.11</strong>
+                </div>
+
+                <div class="detail">
+                    Издание
+                    <strong>Java Edition</strong>
+                </div>
+
+                <div class="detail">
+                    Проект
+                    <strong>CRYSTAL SMP</strong>
+                </div>
+            </div>
+
         </div>
+    </section>
 
-        <div class="status-item">
-          <strong>6 МЕСЯЦЕВ</strong>
-          <small>ДЛИТЕЛЬНОСТЬ СЕЗОНА</small>
-        </div>
-
-      </div>
-    </div>
-
-    <div class="art">
-      <div class="orbit"></div>
-      <div class="orbit two"></div>
-      <div class="crystal"></div>
-    </div>
-
-  </div>
 </main>
+
+<footer>
+    <div class="footer-inner">
+
+        <a class="logo" href="index.html">
+            <span class="crystal-small"></span>
+            CRYSTAL SMP
+        </a>
+
+        <div class="footer-links">
+            <a href="index.html">Главная</a>
+            <a href="info.html">О сервере</a>
+        </div>
+
+        <span>© 2026 CRYSTAL SMP</span>
+
+    </div>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById('links').classList.toggle('open');
+}
+
+function copyIP() {
+    const ip = document.getElementById('ip').textContent;
+
+    if (ip === 'IP_СЕРВЕРА') {
+        alert('Сначала добавим настоящий IP сервера!');
+        return;
+    }
+
+    navigator.clipboard.writeText(ip).then(() => {
+        alert('IP скопирован!');
+    }).catch(() => {
+        alert('Не удалось скопировать IP.');
+    });
+}
+</script>
 
 </body>
 </html>
