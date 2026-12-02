@@ -251,8 +251,8 @@ footer {
     <h1>ИГРОКИ</h1>
 
     <p class="description">
-        Здесь будут профили участников CRYSTAL SMP.
-        Ищи игроков и следи за их достижениями.
+        Здесь отображаются участники CRYSTAL SMP.
+        Ищи игроков и переходи в их профили.
     </p>
 
     <div class="stats">
@@ -263,12 +263,12 @@ footer {
 
         <div class="stat">
             <span>Сейчас онлайн</span>
-            <strong>—</strong>
+            <strong id="onlineCount">—</strong>
         </div>
 
         <div class="stat">
-            <span>Топ игроков</span>
-            <strong>—</strong>
+            <span>Максимум слотов</span>
+            <strong id="maxPlayers">—</strong>
         </div>
     </div>
 
@@ -284,52 +284,15 @@ footer {
     <h2 class="section-title">Список игроков</h2>
 
     <div class="players" id="players">
-
-        <a href="player.html?name=MrDomer" class="player" data-name="mrdomer">
-            <img class="avatar" src="https://minotar.net/helm/MrDomer/125.png" alt="Голова MrDomer">
-            <div class="player-info">
-                <div class="player-name">MrDomer</div>
-                <div class="player-level">Уровень: —</div>
-                <div class="player-coins">Монеты: —</div>
-            </div>
-        </a>
-
-        <a href="player.html?name=Игрок_2" class="player" data-name="игрок_2">
-            <img class="avatar" src="https://minotar.net/helm/Steve/125.png" alt="Голова игрока">
-            <div class="player-info">
-                <div class="player-name">Игрок_2</div>
-                <div class="player-level">Уровень: —</div>
-                <div class="player-coins">Монеты: —</div>
-            </div>
-        </a>
-
-        <a href="player.html?name=Игрок_3" class="player" data-name="игрок_3">
-            <img class="avatar" src="https://minotar.net/helm/Steve/125.png" alt="Голова игрока">
-            <div class="player-info">
-                <div class="player-name">Игрок_3</div>
-                <div class="player-level">Уровень: —</div>
-                <div class="player-coins">Монеты: —</div>
-            </div>
-        </a>
-
-        <a href="player.html?name=Игрок_4" class="player" data-name="игрок_4">
-            <img class="avatar" src="https://minotar.net/helm/Steve/125.png" alt="Голова игрока">
-            <div class="player-info">
-                <div class="player-name">Игрок_4</div>
-                <div class="player-level">Уровень: —</div>
-                <div class="player-coins">Монеты: —</div>
-            </div>
-        </a>
-
+        <div class="demo">Загружаем игроков...</div>
     </div>
 
     <div class="empty" id="empty">
         Игрок не найден.
     </div>
 
-    <div class="demo">
-        ⚠ Сейчас это макет страницы. Игроки и статистика пока не загружаются с сервера.
-        Позже подключим Minecraft-плагин и API, чтобы здесь отображались настоящие профили.
+    <div class="demo" id="apiMessage">
+        Подключаемся к Minecraft-серверу...
     </div>
 
 </main>
@@ -339,25 +302,133 @@ footer {
 </footer>
 
 <script>
+const SERVER_IP = "185.9.145.96:34406";
+const API_URL =
+    "https://api.mcstatus.io/v2/status/java/" + SERVER_IP;
+
 const search = document.getElementById("search");
-const players = document.querySelectorAll(".player");
+const playersContainer = document.getElementById("players");
 const empty = document.getElementById("empty");
+const onlineCount = document.getElementById("onlineCount");
+const maxPlayers = document.getElementById("maxPlayers");
+const apiMessage = document.getElementById("apiMessage");
 
-search.addEventListener("input", () => {
+let allPlayers = [];
+
+function showPlayers() {
     const value = search.value.toLowerCase().trim();
-    let visible = 0;
 
-    players.forEach(player => {
-        const name = player.dataset.name;
-        const matches = name.includes(value);
+    playersContainer.replaceChildren();
 
-        player.style.display = matches ? "flex" : "none";
+    const filtered = allPlayers.filter(player =>
+        player.name.toLowerCase().includes(value)
+    );
 
-        if (matches) visible++;
+    filtered.forEach(player => {
+        const link = document.createElement("a");
+
+        link.href = "player.html?name=" +
+            encodeURIComponent(player.name);
+
+        link.className = "player";
+
+        const avatar = document.createElement("img");
+
+        avatar.className = "avatar";
+        avatar.src = "https://minotar.net/helm/" +
+            encodeURIComponent(player.name) + "/125.png";
+
+        avatar.alt = "Скин " + player.name;
+
+        avatar.onerror = function() {
+            this.onerror = null;
+            this.src = "https://minotar.net/helm/Steve/125.png";
+        };
+
+        const info = document.createElement("div");
+        info.className = "player-info";
+
+        const name = document.createElement("div");
+        name.className = "player-name";
+        name.textContent = player.name;
+
+        const level = document.createElement("div");
+        level.className = "player-level";
+        level.textContent = "Уровень: —";
+
+        const coins = document.createElement("div");
+        coins.className = "player-coins";
+        coins.textContent = "Монеты: —";
+
+        info.append(name, level, coins);
+        link.append(avatar, info);
+
+        playersContainer.appendChild(link);
     });
 
-    empty.style.display = visible === 0 ? "block" : "none";
-});
+    empty.style.display =
+        filtered.length === 0 && allPlayers.length > 0
+            ? "block"
+            : "none";
+
+    if (allPlayers.length === 0) {
+        playersContainer.textContent =
+            "Сейчас на сервере нет игроков онлайн.";
+        empty.style.display = "none";
+    }
+}
+
+async function loadPlayers() {
+    try {
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("Ошибка API: " + response.status);
+        }
+
+        const data = await response.json();
+
+        onlineCount.textContent =
+            data.players?.online ?? 0;
+
+        maxPlayers.textContent =
+            data.players?.max ?? "—";
+
+        if (data.online) {
+            allPlayers = (data.players?.list || [])
+                .map(player => ({
+                    name: player.name_clean || player.name
+                }))
+                .filter(player =>
+                    player.name &&
+                    /^[a-zA-Z0-9_]{3,16}$/.test(player.name)
+                );
+        } else {
+            allPlayers = [];
+        }
+
+        showPlayers();
+
+        apiMessage.textContent = data.online
+            ? "● Сервер доступен. Список игроков обновляется автоматически."
+            : "Сервер сейчас недоступен.";
+
+    } catch (error) {
+        apiMessage.textContent =
+            "Не удалось получить данные API. Это не обязательно означает, что сервер выключен.";
+
+        playersContainer.textContent =
+            "Не удалось загрузить список игроков.";
+
+        onlineCount.textContent = "—";
+        maxPlayers.textContent = "—";
+    }
+}
+
+search.addEventListener("input", showPlayers);
+
+loadPlayers();
+setInterval(loadPlayers, 30000);
 </script>
 
 </body>
