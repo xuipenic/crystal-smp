@@ -4,11 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CRYSTAL SMP</title>
+<title>CRYSTAL SMP — Minecraft</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap');
 
 *{box-sizing:border-box;margin:0;padding:0}
+
 body{
   min-height:100vh;
   background:
@@ -17,21 +19,79 @@ body{
   color:#f2f7ff;
   font-family:Manrope,sans-serif;
 }
+
 a{text-decoration:none;color:inherit}
+
+.container{
+  width:min(1160px,calc(100% - 40px));
+  margin:auto;
+}
+
+/* ШАПКА */
+
 header{
   height:76px;
   border-bottom:1px solid rgba(150,190,255,.13);
-  background:rgba(7,11,24,.7);
+  background:rgba(7,11,24,.8);
+  backdrop-filter:blur(16px);
 }
-.container{width:min(1160px,calc(100% - 40px));margin:auto}
-.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
-.logo{font-family:Unbounded,sans-serif;font-size:17px;letter-spacing:1px}
+
+.nav{
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+}
+
+.logo{
+  font-family:Unbounded,sans-serif;
+  font-size:17px;
+  letter-spacing:1px;
+  white-space:nowrap;
+}
+
 .logo span{color:#75c5ff}
-.nav-link{font-size:13px;color:#9eacc4}
-.nav-link:hover{color:#fff}
-main{min-height:calc(100vh - 76px);display:flex;align-items:center;position:relative;overflow:hidden}
-.content{position:relative;z-index:2;padding:100px 0;max-width:690px}
-.label{color:#75bfff;font-size:11px;letter-spacing:3px;font-weight:800}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+.nav-links a{
+  color:#9eacc4;
+  font-size:12px;
+  transition:.2s;
+  white-space:nowrap;
+}
+
+.nav-links a:hover{color:#fff}
+
+/* ГЛАВНЫЙ ЭКРАН */
+
+main{
+  min-height:calc(100vh - 76px);
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.content{
+  position:relative;
+  z-index:2;
+  padding:100px 0;
+  max-width:690px;
+}
+
+.label{
+  color:#75bfff;
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:800;
+}
+
 h1{
   font-family:Unbounded,sans-serif;
   font-size:clamp(52px,9vw,100px);
@@ -39,6 +99,7 @@ h1{
   letter-spacing:-5px;
   margin-top:27px;
 }
+
 .description{
   color:#9baac2;
   max-width:510px;
@@ -46,7 +107,14 @@ h1{
   line-height:1.9;
   margin-top:28px;
 }
-.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:35px}
+
+.actions{
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+  margin-top:35px;
+}
+
 .primary,.secondary{
   padding:14px 21px;
   border-radius:7px;
@@ -54,79 +122,202 @@ h1{
   font-weight:800;
   transition:.2s;
 }
-.primary{background:linear-gradient(110deg,#a3eaff,#5baaff);color:#061226}
-.secondary{border:1px solid rgba(150,190,255,.2);color:#d9e9ff}
-.primary:hover,.secondary:hover{transform:translateY(-3px)}
-.status{display:flex;gap:27px;flex-wrap:wrap;margin-top:65px}
-.status-item{border-left:1px solid rgba(150,190,255,.2);padding-left:15px}
-.status-item strong{display:block;font-size:17px}
-.status-item small{color:#8494af;font-size:10px;letter-spacing:1px}
+
+.primary{
+  background:linear-gradient(110deg,#a3eaff,#5baaff);
+  color:#061226;
+}
+
+.secondary{
+  border:1px solid rgba(150,190,255,.2);
+  color:#d9e9ff;
+}
+
+.primary:hover,.secondary:hover{
+  transform:translateY(-3px);
+}
+
+/* ИНФОРМАЦИЯ */
+
+.status{
+  display:flex;
+  gap:27px;
+  flex-wrap:wrap;
+  margin-top:65px;
+}
+
+.status-item{
+  border-left:1px solid rgba(150,190,255,.2);
+  padding-left:15px;
+}
+
+.status-item strong{
+  display:block;
+  font-size:17px;
+}
+
+.status-item small{
+  color:#8494af;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+/* КРИСТАЛЛ */
+
 .art{
   position:absolute;
   right:5%;
   top:50%;
   transform:translateY(-50%);
-  width:350px;height:420px;
-  display:grid;place-items:center;
+  width:350px;
+  height:420px;
+  display:grid;
+  place-items:center;
 }
+
 .crystal{
-  width:190px;height:290px;
-  background:linear-gradient(130deg,#e6fcff,#8ddaff 25%,#398be8 55%,#153c91 80%,#8edcff);
-  clip-path:polygon(50% 0,100% 25%,82% 82%,50% 100%,18% 82%,0 25%);
+  width:190px;
+  height:290px;
+  background:linear-gradient(
+    130deg,
+    #e6fcff,
+    #8ddaff 25%,
+    #398be8 55%,
+    #153c91 80%,
+    #8edcff
+  );
+  clip-path:polygon(
+    50% 0,
+    100% 25%,
+    82% 82%,
+    50% 100%,
+    18% 82%,
+    0 25%
+  );
   filter:drop-shadow(0 0 35px rgba(71,169,255,.55));
   animation:float 5s ease-in-out infinite;
 }
+
 .orbit{
-  position:absolute;width:330px;height:120px;
+  position:absolute;
+  width:330px;
+  height:120px;
   border:1px solid rgba(116,196,255,.3);
-  border-radius:50%;transform:rotate(-25deg);
+  border-radius:50%;
+  transform:rotate(-25deg);
 }
-.orbit.two{transform:rotate(55deg);width:280px;height:150px}
-@keyframes float{50%{transform:translateY(-17px) rotate(3deg)}}
-@media(max-width:800px){
-  .art{right:-130px;opacity:.25}
-  .content{padding:85px 0}
+
+.orbit.two{
+  transform:rotate(55deg);
+  width:280px;
+  height:150px;
 }
-@media(max-width:500px){
+
+@keyframes float{
+  50%{transform:translateY(-17px) rotate(3deg)}
+}
+
+/* ТЕЛЕФОНЫ */
+
+@media(max-width:900px){
+  .nav-links{gap:13px}
+  .nav-links a{font-size:11px}
+  .art{right:-100px;opacity:.3}
+}
+
+@media(max-width:650px){
+  header{height:auto;min-height:76px}
+  .nav{
+    padding:18px 0;
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  .nav-links{
+    width:100%;
+    flex-wrap:wrap;
+    gap:14px 20px;
+  }
+  .nav-links a{font-size:12px}
+  main{min-height:calc(100vh - 125px)}
+  .art{right:-150px;opacity:.2}
+  .content{padding:80px 0}
   h1{letter-spacing:-3px}
   .status{gap:17px}
   .description{font-size:14px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <div class="container nav">
-    <a class="logo" href="index.html"><span>◈</span> CRYSTAL SMP</a>
-    <a class="nav-link" href="info.html">О сервере ↗</a>
+
+    <a class="logo" href="index.html">
+      <span>◈</span> CRYSTAL SMP
+    </a>
+
+    <nav class="nav-links">
+      <a href="info.html">О проекте</a>
+      <a href="features.html">Игровые системы</a>
+      <a href="economy.html">Экономика</a>
+      <a href="news.html">Новости</a>
+      <a href="join.html">Подключение</a>
+    </nav>
+
   </div>
 </header>
 
 <main>
   <div class="container">
+
     <div class="content">
-      <div class="label">МИР CRYSTAL SMP · MINECRAFT JAVA</div>
-      <h1>CRYSTAL<br>SMP</h1>
+
+      <div class="label">
+        МИР CRYSTAL SMP · MINECRAFT JAVA
+      </div>
+
+      <h1>
+        CRYSTAL<br>
+        SMP
+      </h1>
+
       <p class="description">
         Создавай свою историю, развивайся, объединяйся с другими игроками
         и открывай новые возможности в мире CRYSTAL SMP.
       </p>
+
       <div class="actions">
-        <a class="primary" href="#join">Начать играть</a>
+        <a class="primary" href="join.html">Начать играть</a>
         <a class="secondary" href="info.html">Узнать о сервере</a>
       </div>
+
       <div class="status">
-        <div class="status-item"><strong>1.21.11</strong><small>ВЕРСИЯ</small></div>
-        <div class="status-item"><strong>JAVA</strong><small>ИЗДАНИЕ</small></div>
-        <div class="status-item"><strong>6 МЕСЯЦЕВ</strong><small>ДЛИТЕЛЬНОСТЬ СЕЗОНА</small></div>
+
+        <div class="status-item">
+          <strong>1.21.11</strong>
+          <small>ВЕРСИЯ</small>
+        </div>
+
+        <div class="status-item">
+          <strong>JAVA</strong>
+          <small>ИЗДАНИЕ</small>
+        </div>
+
+        <div class="status-item">
+          <strong>6 МЕСЯЦЕВ</strong>
+          <small>ДЛИТЕЛЬНОСТЬ СЕЗОНА</small>
+        </div>
+
       </div>
     </div>
+
     <div class="art">
       <div class="orbit"></div>
       <div class="orbit two"></div>
       <div class="crystal"></div>
     </div>
+
   </div>
 </main>
 
