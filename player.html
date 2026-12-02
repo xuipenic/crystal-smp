@@ -82,10 +82,9 @@ main {
     width: 125px;
     height: 125px;
     border-radius: 20px;
+    object-fit: cover;
+    display: block;
     background: linear-gradient(145deg, #bceaff, #2588ed, #123b88);
-    display: grid;
-    place-items: center;
-    font-size: 65px;
     box-shadow: 0 0 35px #278cff35;
 }
 
@@ -224,18 +223,20 @@ footer {
     <a href="players.html" class="back">← Вернуться к игрокам</a>
 
     <section class="profile">
-        
-<img
-    id="playerAvatar"
-    class="avatar"
-    src="https://minotar.net/helm/Steve/125.png"
-    alt="Аватар игрока"
->
+
+        <img
+            id="playerAvatar"
+            class="avatar"
+            src="https://minotar.net/helm/Steve/125.png"
+            alt="Аватар игрока"
+        >
+
         <div>
             <div class="nickname" id="nickname">Игрок_1</div>
             <div class="rank">✦ Участник CRYSTAL SMP</div>
             <div class="status">Профиль игрока</div>
         </div>
+
     </section>
 
     <h2 class="section-title">Статистика</h2>
@@ -325,7 +326,6 @@ if (player && /^[a-zA-Z0-9_]{1,16}$/.test(player)) {
 
     document.getElementById("playerAvatar").src =
         "https://minotar.net/helm/" + encodeURIComponent(player) + "/125.png";
-}
 }
 </script>
 
