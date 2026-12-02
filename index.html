@@ -4,111 +4,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CRYSTAL SMP — Minecraft сервер</title>
-<meta name="description" content="CRYSTAL SMP — Minecraft сервер с экономикой, кланами, профессиями и сезонами.">
+<title>CRYSTAL SMP</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap');
 
-:root {
-  --bg:#070b18;
-  --panel:#0d1427;
-  --blue:#66baff;
-  --cyan:#9be7ff;
-  --muted:#8d9bb5;
-  --white:#f2f7ff;
-  --line:rgba(150,190,255,.13);
-}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
 body{
-  background:var(--bg);
-  color:var(--white);
-  font-family:Manrope,sans-serif;
-  overflow-x:hidden;
-}
-body:before{
-  content:"";
-  position:fixed;inset:0;pointer-events:none;z-index:-1;
+  min-height:100vh;
   background:
-    radial-gradient(ellipse at 75% 10%,rgba(40,111,220,.16),transparent 35%),
-    radial-gradient(ellipse at 10% 60%,rgba(29,93,170,.11),transparent 35%);
+    radial-gradient(ellipse at 75% 35%,rgba(42,110,210,.17),transparent 38%),
+    #070b18;
+  color:#f2f7ff;
+  font-family:Manrope,sans-serif;
 }
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-.container{width:min(1160px,calc(100% - 40px));margin:auto}
+a{text-decoration:none;color:inherit}
 header{
-  position:fixed;top:0;left:0;width:100%;z-index:10;
-  background:rgba(7,11,24,.78);
-  border-bottom:1px solid var(--line);
-  backdrop-filter:blur(18px);
+  height:76px;
+  border-bottom:1px solid rgba(150,190,255,.13);
+  background:rgba(7,11,24,.7);
 }
-.nav{
-  height:76px;display:flex;align-items:center;
-  justify-content:space-between;
-}
-.logo{
-  font-family:Unbounded,sans-serif;font-size:17px;
-  letter-spacing:1px;display:flex;align-items:center;gap:12px;
-}
-.logo-mark{
-  width:27px;height:34px;
-  background:linear-gradient(145deg,#e1faff,#60baff 48%,#2364c8);
-  clip-path:polygon(50% 0,100% 30%,82% 82%,50% 100%,18% 82%,0 30%);
-  filter:drop-shadow(0 0 12px #4baaff);
-}
-.nav-links{display:flex;gap:30px;color:#aab7d0;font-size:13px}
-.nav-links a:hover{color:white}
-.nav-button,.main-button{
-  background:linear-gradient(110deg,#a3eaff,#5baaff);
-  color:#061226;border:0;border-radius:7px;
-  padding:13px 19px;font-weight:800;cursor:pointer;
-  transition:.2s;
-}
-.nav-button:hover,.main-button:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.menu-button{display:none;background:none;border:0;color:white;font-size:25px}
-.hero{
-  min-height:760px;padding:160px 0 100px;
-  display:flex;align-items:center;position:relative;
-}
-.hero-content{max-width:700px;position:relative;z-index:2}
-.eyebrow{
-  color:var(--blue);font-size:11px;letter-spacing:3px;
-  font-weight:800;text-transform:uppercase;margin-bottom:25px;
-}
+.container{width:min(1160px,calc(100% - 40px));margin:auto}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Unbounded,sans-serif;font-size:17px;letter-spacing:1px}
+.logo span{color:#75c5ff}
+.nav-link{font-size:13px;color:#9eacc4}
+.nav-link:hover{color:#fff}
+main{min-height:calc(100vh - 76px);display:flex;align-items:center;position:relative;overflow:hidden}
+.content{position:relative;z-index:2;padding:100px 0;max-width:690px}
+.label{color:#75bfff;font-size:11px;letter-spacing:3px;font-weight:800}
 h1{
   font-family:Unbounded,sans-serif;
-  font-size:clamp(42px,7vw,82px);
-  line-height:1.12;letter-spacing:-4px;
+  font-size:clamp(52px,9vw,100px);
+  line-height:1.1;
+  letter-spacing:-5px;
+  margin-top:27px;
 }
-h1 span{
-  display:block;color:transparent;
-  -webkit-text-stroke:1px #8ccfff;
+.description{
+  color:#9baac2;
+  max-width:510px;
+  font-size:15px;
+  line-height:1.9;
+  margin-top:28px;
 }
-.hero-description{
-  color:var(--muted);font-size:16px;line-height:1.9;
-  max-width:490px;margin:28px 0 35px;
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:35px}
+.primary,.secondary{
+  padding:14px 21px;
+  border-radius:7px;
+  font-size:13px;
+  font-weight:800;
+  transition:.2s;
 }
-.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
-.secondary-button{
-  border:1px solid var(--line);padding:13px 20px;
-  border-radius:7px;color:#d9e9ff;font-size:13px;
-}
-.secondary-button:hover{border-color:var(--blue)}
-.crystal-art{
-  position:absolute;right:5%;top:190px;width:350px;height:420px;
-  display:grid;place-items:center;opacity:.9;
+.primary{background:linear-gradient(110deg,#a3eaff,#5baaff);color:#061226}
+.secondary{border:1px solid rgba(150,190,255,.2);color:#d9e9ff}
+.primary:hover,.secondary:hover{transform:translateY(-3px)}
+.status{display:flex;gap:27px;flex-wrap:wrap;margin-top:65px}
+.status-item{border-left:1px solid rgba(150,190,255,.2);padding-left:15px}
+.status-item strong{display:block;font-size:17px}
+.status-item small{color:#8494af;font-size:10px;letter-spacing:1px}
+.art{
+  position:absolute;
+  right:5%;
+  top:50%;
+  transform:translateY(-50%);
+  width:350px;height:420px;
+  display:grid;place-items:center;
 }
 .crystal{
-  width:190px;height:290px;position:relative;
-  background:linear-gradient(130deg,#e6fcff 0%,#8ddaff 18%,#398be8 47%,#153c91 75%,#8edcff 100%);
+  width:190px;height:290px;
+  background:linear-gradient(130deg,#e6fcff,#8ddaff 25%,#398be8 55%,#153c91 80%,#8edcff);
   clip-path:polygon(50% 0,100% 25%,82% 82%,50% 100%,18% 82%,0 25%);
   filter:drop-shadow(0 0 35px rgba(71,169,255,.55));
   animation:float 5s ease-in-out infinite;
-}
-.crystal:after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.48) 31%,transparent 34%);
-  clip-path:polygon(50% 0,100% 25%,82% 82%,50% 100%,18% 82%,0 25%);
 }
 .orbit{
   position:absolute;width:330px;height:120px;
@@ -117,97 +83,14 @@ h1 span{
 }
 .orbit.two{transform:rotate(55deg);width:280px;height:150px}
 @keyframes float{50%{transform:translateY(-17px) rotate(3deg)}}
-.status{
-  display:flex;gap:25px;margin-top:60px;flex-wrap:wrap;
-}
-.status-item{border-left:1px solid var(--line);padding-left:15px}
-.status-item strong{display:block;font-size:17px}
-.status-item small{color:var(--muted);font-size:10px;letter-spacing:1px}
-section{padding:105px 0}
-.section-top{margin-bottom:45px}
-.section-label{color:var(--blue);font-size:11px;letter-spacing:3px;font-weight:800}
-h2{
-  font-family:Unbounded,sans-serif;font-size:clamp(27px,4vw,42px);
-  margin-top:15px;letter-spacing:-1.5px;
-}
-.section-description{color:var(--muted);line-height:1.8;margin-top:15px;max-width:550px;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.feature{
-  padding:27px;background:var(--panel);
-  border:1px solid var(--line);border-radius:10px;
-  min-height:190px;transition:.25s;
-}
-.feature:hover{transform:translateY(-5px);border-color:rgba(102,186,255,.5)}
-.feature-number{color:var(--blue);font-size:11px;letter-spacing:2px}
-.feature h3{font-size:18px;margin:22px 0 10px}
-.feature p{font-size:13px;line-height:1.8;color:var(--muted)}
-.economy{
-  display:grid;grid-template-columns:1fr 1fr;gap:18px;
-}
-.currency{
-  border:1px solid var(--line);background:linear-gradient(145deg,#101c35,#0b1121);
-  border-radius:12px;padding:35px;min-height:230px;
-}
-.currency-symbol{font-size:30px;color:var(--blue)}
-.currency h3{font-family:Unbounded,sans-serif;margin:22px 0 12px;font-size:22px}
-.currency p{color:var(--muted);font-size:13px;line-height:1.8}
-.season-box{
-  padding:40px;border:1px solid rgba(102,186,255,.25);
-  border-radius:12px;background:linear-gradient(120deg,#101d36,#0b1224);
-  display:flex;align-items:center;justify-content:space-between;gap:25px;
-}
-.season-box h3{font-family:Unbounded,sans-serif;font-size:25px}
-.season-box p{color:var(--muted);margin-top:12px;font-size:13px;line-height:1.8}
-.season-number{font-family:Unbounded,sans-serif;font-size:55px;color:var(--blue)}
-.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.news-card{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
-.news-image{
-  height:150px;background:
-  radial-gradient(circle at 50% 40%,rgba(93,177,255,.45),transparent 30%),
-  linear-gradient(140deg,#152d50,#0b1224);
-  display:grid;place-items:center;color:#9bdcff;font-size:34px;
-}
-.news-body{padding:22px}
-.news-date{color:var(--blue);font-size:10px;letter-spacing:2px}
-.news-body h3{font-size:16px;margin:13px 0 9px}
-.news-body p{color:var(--muted);font-size:12px;line-height:1.8}
-.join-box{
-  padding:55px 30px;text-align:center;border-radius:14px;
-  border:1px solid rgba(102,186,255,.25);
-  background:radial-gradient(ellipse at 50% 0%,rgba(48,126,210,.2),transparent 65%),#0b1223;
-}
-.join-box h2{font-size:clamp(25px,4vw,38px)}
-.join-box p{color:var(--muted);margin:17px 0 25px;font-size:14px}
-.server-ip{
-  display:inline-flex;align-items:center;gap:15px;
-  border:1px solid var(--line);background:#080e1c;
-  padding:15px 18px;border-radius:8px;margin-bottom:22px;
-  font-family:monospace;font-size:16px;
-}
-.copy-button{
-  border:0;background:#1a3558;color:#a8d8ff;
-  padding:8px 12px;border-radius:5px;cursor:pointer;
-}
-footer{padding:35px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
-.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.footer-links{display:flex;gap:20px}
-.footer-links a:hover{color:white}
 @media(max-width:800px){
-  .nav-links{display:none;position:absolute;top:76px;left:0;width:100%;padding:25px;background:#0b1223;flex-direction:column;gap:20px}
-  .nav-links.open{display:flex}
-  .menu-button{display:block}
-  .nav-button{display:none}
-  .crystal-art{right:-100px;opacity:.28}
-  .hero{min-height:690px}
-  .grid,.news-grid{grid-template-columns:1fr 1fr}
+  .art{right:-130px;opacity:.25}
+  .content{padding:85px 0}
 }
-@media(max-width:560px){
-  .grid,.news-grid,.economy{grid-template-columns:1fr}
-  .season-box{display:block}
-  .season-number{margin-top:25px}
-  h1{letter-spacing:-2px}
-  section{padding:75px 0}
+@media(max-width:500px){
+  h1{letter-spacing:-3px}
   .status{gap:17px}
+  .description{font-size:14px}
 }
 </style>
 </head>
@@ -215,32 +98,23 @@ footer{padding:35px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 
 <header>
   <div class="container nav">
-    <a class="logo" href="#home"><span class="logo-mark"></span> CRYSTAL SMP</a>
-    <nav class="nav-links" id="navLinks">
-      <a href="#about">О сервере</a>
-      <a href="#features">Возможности</a>
-      <a href="#economy">Экономика</a>
-      <a href="#news">Новости</a>
-      <a href="#join">Как играть</a>
-    </nav>
-    <a class="nav-button" href="#join">Начать играть</a>
-    <button class="menu-button" id="menuButton" aria-label="Открыть меню">☰</button>
+    <a class="logo" href="index.html"><span>◈</span> CRYSTAL SMP</a>
+    <a class="nav-link" href="info.html">О сервере ↗</a>
   </div>
 </header>
 
 <main>
-<section class="hero" id="home">
   <div class="container">
-    <div class="hero-content">
-      <div class="eyebrow">МИР CRYSTAL SMP · MINECRAFT JAVA</div>
-      <h1>CRYSTAL<br><span>SMP</span></h1>
-      <p class="hero-description">
+    <div class="content">
+      <div class="label">МИР CRYSTAL SMP · MINECRAFT JAVA</div>
+      <h1>CRYSTAL<br>SMP</h1>
+      <p class="description">
         Создавай свою историю, развивайся, объединяйся с другими игроками
         и открывай новые возможности в мире CRYSTAL SMP.
       </p>
-      <div class="hero-actions">
-        <a class="main-button" href="#join">Начать играть</a>
-        <a class="secondary-button" href="#about">Узнать о сервере</a>
+      <div class="actions">
+        <a class="primary" href="#join">Начать играть</a>
+        <a class="secondary" href="info.html">Узнать о сервере</a>
       </div>
       <div class="status">
         <div class="status-item"><strong>1.21.11</strong><small>ВЕРСИЯ</small></div>
@@ -248,147 +122,13 @@ footer{padding:35px 0;border-top:1px solid var(--line);color:var(--muted);font-s
         <div class="status-item"><strong>6 МЕСЯЦЕВ</strong><small>ДЛИТЕЛЬНОСТЬ СЕЗОНА</small></div>
       </div>
     </div>
-    <div class="crystal-art">
-      <div class="orbit"></div><div class="orbit two"></div>
+    <div class="art">
+      <div class="orbit"></div>
+      <div class="orbit two"></div>
       <div class="crystal"></div>
     </div>
   </div>
-</section>
-
-<section id="about">
-  <div class="container">
-    <div class="section-top">
-      <div class="section-label">01 / О ПРОЕКТЕ</div>
-      <h2>ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</h2>
-      <p class="section-description">
-        CRYSTAL SMP — это мир, в котором каждый игрок может найти собственный путь.
-        Строй, исследуй, торгуй, выполняй задания и становись частью сообщества.
-      </p>
-    </div>
-  </div>
-</section>
-
-<section id="features">
-  <div class="container">
-    <div class="section-top">
-      <div class="section-label">02 / ВОЗМОЖНОСТИ</div>
-      <h2>МИР, КОТОРЫЙ НЕ СТОИТ НА МЕСТЕ</h2>
-      <p class="section-description">Разные занятия, общие цели и множество способов развиваться.</p>
-    </div>
-    <div class="grid">
-      <article class="feature"><div class="feature-number">01 — ПРОФЕССИИ</div><h3>Выбирай своё дело</h3><p>Стань шахтёром, фермером, рыбаком, строителем или выбери другую профессию.</p></article>
-      <article class="feature"><div class="feature-number">02 — КЛАНЫ</div><h3>Создавай команду</h3><p>Объединяй игроков, развивай клан и участвуй в соревнованиях.</p></article>
-      <article class="feature"><div class="feature-number">03 — ТЕРРИТОРИИ</div><h3>Защищай свои постройки</h3><p>Захватывай и защищай территорию, создавай собственное место в мире.</p></article>
-      <article class="feature"><div class="feature-number">04 — ЗАДАНИЯ</div><h3>Новые цели каждый день</h3><p>Выполняй ежедневные и еженедельные задания, получай опыт и награды.</p></article>
-      <article class="feature"><div class="feature-number">05 — АУКЦИОН</div><h3>Торгуй с игроками</h3><p>Выставляй предметы на продажу и находи выгодные предложения.</p></article>
-      <article class="feature"><div class="feature-number">06 — СОБЫТИЯ</div><h3>Участвуй в событиях</h3><p>Проверяй свои навыки, собирай награды и соревнуйся с другими игроками.</p></article>
-    </div>
-  </div>
-</section>
-
-<section id="economy">
-  <div class="container">
-    <div class="section-top">
-      <div class="section-label">03 / ЭКОНОМИКА</div>
-      <h2>ДВЕ ВАЛЮТЫ. РАЗНЫЕ ВОЗМОЖНОСТИ.</h2>
-      <p class="section-description">У каждой валюты своя роль в жизни сервера.</p>
-    </div>
-    <div class="economy">
-      <article class="currency">
-        <div class="currency-symbol">◈</div>
-        <h3>Монеты</h3>
-        <p>Основная валюта сервера. Зарабатывай монеты, выполняй задания, развивай профессию и торгуй с другими игроками.</p>
-      </article>
-      <article class="currency">
-        <div class="currency-symbol">✧</div>
-        <h3>Кристаллы</h3>
-        <p>Особая валюта, которую можно получить за участие в событиях и специальных активностях сервера.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="season">
-  <div class="container">
-    <div class="season-box">
-      <div>
-        <div class="section-label">04 / СЕЗОНЫ</div>
-        <h3>КАЖДЫЙ СЕЗОН — НОВАЯ ГЛАВА</h3>
-        <p>Сезон длится 6 месяцев. После сброса сезона сохраняется 25% монет игрока.<br>
-        Сезонный рейтинг начинается заново, а общий рейтинг остаётся навсегда.</p>
-      </div>
-      <div class="season-number">6<span style="font-size:16px"> МЕС.</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="news">
-  <div class="container">
-    <div class="section-top">
-      <div class="section-label">05 / НОВОСТИ</div>
-      <h2>ЧТО ПРОИСХОДИТ НА СЕРВЕРЕ</h2>
-      <p class="section-description">Здесь будут появляться новости, объявления и информация о событиях.</p>
-    </div>
-    <div class="news-grid">
-      <article class="news-card"><div class="news-image">◈</div><div class="news-body"><div class="news-date">НОВОСТИ ПРОЕКТА</div><h3>Добро пожаловать в CRYSTAL SMP</h3><p>Следи за развитием проекта и не пропускай важные объявления.</p></div></article>
-      <article class="news-card"><div class="news-image">✧</div><div class="news-body"><div class="news-date">СОБЫТИЯ</div><h3>Скоро новые события</h3><p>Следи за расписанием мероприятий и участвуй в жизни сервера.</p></div></article>
-      <article class="news-card"><div class="news-image">◇</div><div class="news-body"><div class="news-date">ОБНОВЛЕНИЯ</div><h3>Мир постоянно развивается</h3><p>Новые возможности, улучшения и интересные занятия впереди.</p></div></article>
-    </div>
-  </div>
-</section>
-
-<section id="join">
-  <div class="container">
-    <div class="join-box">
-      <div class="section-label">06 / ПОДКЛЮЧЕНИЕ</div>
-      <h2>УВИДИМСЯ В ИГРЕ</h2>
-      <p>Скопируй адрес сервера и добавь его в список серверов Minecraft Java.</p>
-      <div class="server-ip">
-        <span id="serverIp">185.9.145.96:34406</span>
-        <button class="copy-button" id="copyButton">Копировать</button>
-      </div>
-      <div><a class="main-button" href="#home">На главную</a></div>
-      <p style="margin-top:20px;font-size:11px">Minecraft Java Edition · Версия 1.21.11</p>
-    </div>
-  </div>
-</section>
 </main>
 
-<footer>
-  <div class="container footer-inner">
-    <div>© 2026 CRYSTAL SMP. Все права защищены.</div>
-    <div class="footer-links">
-      <a href="#about">О сервере</a>
-      <a href="#features">Возможности</a>
-      <a href="#join">Подключение</a>
-    </div>
-  </div>
-</footer>
-
-<script>
-const menuButton = document.getElementById('menuButton');
-const navLinks = document.getElementById('navLinks');
-
-menuButton.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
-});
-
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => navLinks.classList.remove('open'));
-});
-
-document.getElementById('copyButton').addEventListener('click', async () => {
-  const ip = document.getElementById('serverIp').textContent;
-  const button = document.getElementById('copyButton');
-  try {
-    await navigator.clipboard.writeText(ip);
-    button.textContent = 'Скопировано!';
-    setTimeout(() => button.textContent = 'Копировать', 1800);
-  } catch {
-    button.textContent = 'Не удалось';
-    setTimeout(() => button.textContent = 'Копировать', 1800);
-  }
-});
-</script>
 </body>
 </html>
