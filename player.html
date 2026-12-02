@@ -232,9 +232,9 @@ footer {
         >
 
         <div>
-            <div class="nickname" id="nickname">Игрок_1</div>
+            <div class="nickname" id="nickname">Загрузка...</div>
             <div class="rank">✦ Участник CRYSTAL SMP</div>
-            <div class="status">Профиль игрока</div>
+            <div class="status" id="playerStatus">Профиль игрока</div>
         </div>
 
     </section>
@@ -306,9 +306,8 @@ footer {
     </div>
 
     <div class="note">
-        Это демонстрационный профиль. Настоящие данные игроков,
-        достижения и статистика появятся после подключения
-        сайта к Minecraft-серверу.
+        Статистика, достижения и экономика пока ожидают
+        подключения к базе данных Minecraft-сервера.
     </div>
 
 </main>
@@ -321,11 +320,34 @@ footer {
 const params = new URLSearchParams(window.location.search);
 const player = params.get("name");
 
-if (player && /^[a-zA-Z0-9_]{1,16}$/.test(player)) {
-    document.getElementById("nickname").textContent = player;
+const nickname = document.getElementById("nickname");
+const avatar = document.getElementById("playerAvatar");
+const status = document.getElementById("playerStatus");
 
-    document.getElementById("playerAvatar").src =
-        "https://minotar.net/helm/" + encodeURIComponent(player) + "/125.png";
+if (player && /^[a-zA-Z0-9_]{3,16}$/.test(player)) {
+
+    nickname.textContent = player;
+    document.title = player + " — CRYSTAL SMP";
+
+    status.textContent = "Профиль игрока CRYSTAL SMP";
+
+    avatar.src =
+        "https://minotar.net/helm/" +
+        encodeURIComponent(player) +
+        "/125.png";
+
+    avatar.alt = "Голова Minecraft игрока " + player;
+
+    avatar.onerror = function() {
+        this.onerror = null;
+        this.src = "https://minotar.net/helm/Steve/125.png";
+    };
+
+} else {
+
+    nickname.textContent = "Игрок не найден";
+    status.textContent = "Проверь правильность ссылки";
+
 }
 </script>
 
