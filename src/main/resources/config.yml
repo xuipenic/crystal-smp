@@ -1,0 +1,10 @@
+github:
+  owner: "xuipenic"
+  repository: "crystal-smp"
+  branch: "main"
+  token: ""
+  file: "stats.json"
+
+stats:
+  database: "plugins/StatsPlugin/stats.db"
+  update-interval-seconds: 300
