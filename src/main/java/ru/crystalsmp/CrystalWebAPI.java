@@ -71,10 +71,9 @@ public class CrystalWebAPI extends JavaPlugin {
         boolean first = true;
 
         try (Connection connection = DriverManager.getConnection(
-                "jdbc:sqlite:" + dbPath
-        )) {
-            connection.setReadOnly(true);
-
+        "jdbc:sqlite:" + dbPath
+)) {
+    connection.setReadOnly(true);
             String sql = """
                     SELECT name, kills, deaths, playtimeTicks,
                            joins, blocksPlaced, blocksBroken
